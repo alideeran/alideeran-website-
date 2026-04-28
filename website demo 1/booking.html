@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book an Appointment | Ali Deeran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vidaloka&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --dim: #999999;
+      --border: rgba(0,0,0,0.12);
+      --input-bg: #fafafa;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 5rem;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #999;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--dim);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-back {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid rgba(0,0,0,0.3);
+      color: var(--black);
+      padding: 0.6rem 1.5rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .nav-back:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 14rem 5rem 6rem;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background-image: url('images/appointmen background.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+    .hero-title {
+      font-family: 'Vidaloka', serif !important;
+      font-size: clamp(3rem, 7vw, 7rem);
+      line-height: 0.85;
+      color: var(--black);
+      letter-spacing: -0.01em;
+      font-weight: 400;
+    }
+    .hero-sub {
+      margin-top: 3rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    /* ── FORM WRAPPER ── */
+    .form-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 8rem 5rem 10rem;
+    }
+
+    /* ── SECTION BLOCK ── */
+    .form-section {
+      margin-bottom: 6rem;
+    }
+    .form-section-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dim);
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .form-section-label span { color: var(--dim); }
+
+    /* ── FIELDS ── */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .field-row.full { grid-template-columns: 1fr; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .field label {
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      color: var(--black);
+      font-weight: 400;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 0.9rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.25s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: #bbb; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { border-color: var(--black); background: var(--white); }
+    .field textarea { resize: vertical; min-height: 120px; }
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    /* ── TOGGLE BUTTONS ── */
+    .toggle-group {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .toggle-btn {
+      padding: 0.65rem 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: var(--black);
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.05em;
+    }
+    .toggle-btn:hover,
+    .toggle-btn.active {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    /* ── CHECKBOX ── */
+    .check-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+    }
+    .check-wrap input[type="checkbox"] {
+      width: 16px; height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--black);
+      cursor: pointer;
+    }
+    .check-wrap p {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1.5;
+    }
+    .check-wrap p small {
+      display: block;
+      font-weight: 300;
+      color: var(--dim);
+      margin-top: 0.3rem;
+      font-size: 0.7rem;
+    }
+    .check-small {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      font-size: 0.75rem;
+      color: var(--black);
+    }
+    .check-small input[type="checkbox"] {
+      width: 14px; height: 14px;
+      accent-color: var(--black);
+      cursor: pointer;
+    }
+
+    /* ── UPLOAD ── */
+    .upload-zone {
+      border: 1px dashed rgba(0,0,0,0.2);
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+      margin-top: 0.5rem;
+    }
+    .upload-zone:hover { border-color: var(--black); background: #fafafa; }
+    .upload-icon {
+      width: 28px; height: 28px;
+      margin: 0 auto 1rem;
+      opacity: 0.3;
+    }
+    .upload-zone p {
+      font-size: 0.72rem;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+    }
+    .upload-zone small {
+      display: block;
+      font-size: 0.62rem;
+      color: #bbb;
+      margin-top: 0.3rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .upload-zone input[type="file"] { display: none; }
+
+    /* ── SUBMIT ── */
+    .submit-wrap {
+      margin-top: 4rem;
+      padding-top: 4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+    .submit-btn {
+      display: inline-block;
+      padding: 1.1rem 4rem;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .submit-btn:hover { background: #333; }
+    .submit-note {
+      font-size: 0.68rem;
+      color: var(--dim);
+      line-height: 1.6;
+      max-width: 300px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Vidaloka', serif;
+      font-size: 1.1rem;
+      color: var(--black);
+    }
+    .footer-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+    .footer-links a {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--black); }
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+    }
+
+    /* ── HAMBURGER ── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 101;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: #000;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-hamburger { display: flex; }
+      .nav-back { display: none; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(255,255,255,0.98);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        z-index: 100;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 0.85rem; letter-spacing: 0.25em; color: #000; }
+      .hero { padding: 8rem 1.5rem 3rem; }
+      .form-wrap { padding: 4rem 1.5rem 6rem; }
+      .field-row { grid-template-columns: 1fr; }
+      .submit-wrap { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      footer { flex-direction: column; gap: 2rem; text-align: center; align-items: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo"><img src="images/siyah logo isimli.png" alt="Ali Deeran" style="height:78px;width:auto;" />San Francisco, CA</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="aftercare.html">After Care</a></li>
+    </ul>
+    <a href="booking.html" class="nav-back">Booking an Appointment</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1 class="hero-title">Appointment</h1>
+    <p class="hero-sub">San Francisco · Los Angeles · New York City · Dallas · Seattle</p>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-wrap">
+    <form id="appointmentForm" action="https://formsubmit.co/ajax/alideeran@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="New Appointment Request — Ali Deeran" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="Tattoo Location" id="tattooLocationInput" value="San Francisco" />
+      <input type="hidden" name="Collector Type" id="collectorInput" value="" />
+
+      <!-- GENERAL INFORMATION -->
+      <div class="form-section">
+        <div class="form-section-label">
+          General Information
+          <span>*Required</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Name *</label>
+            <input type="text" name="Name" placeholder="Enter your name" required />
+          </div>
+          <div class="field">
+            <label>Last Name *</label>
+            <input type="text" name="Last Name" placeholder="Enter your last name" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Phone *</label>
+            <input type="tel" name="Phone" placeholder="Enter your phone number" required />
+          </div>
+          <div class="field">
+            <label>Email *</label>
+            <input type="email" name="Email" placeholder="Enter your email address" required />
+          </div>
+        </div>
+
+        <div class="field-row full">
+          <div class="field">
+            <label>Where are you located? *</label>
+            <input type="text" name="Your Location" placeholder="City and country" required />
+          </div>
+        </div>
+
+        <div class="field-row full">
+          <div class="field">
+            <label>Where would you like to get tattooed? *</label>
+            <div class="toggle-group" id="locationGroup">
+              <button type="button" class="toggle-btn active" data-group="location">San Francisco</button>
+              <button type="button" class="toggle-btn" data-group="location">Los Angeles</button>
+              <button type="button" class="toggle-btn" data-group="location">New York City</button>
+              <button type="button" class="toggle-btn" data-group="location">Dallas</button>
+              <button type="button" class="toggle-btn" data-group="location">Seattle</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row full" style="margin-top:1.5rem;">
+          <div class="field">
+            <label>Are you a new or returning collector?</label>
+            <div class="toggle-group" id="collectorGroup">
+              <button type="button" class="toggle-btn" data-group="collector">New Collector</button>
+              <button type="button" class="toggle-btn" data-group="collector">Returning Collector</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row full" style="margin-top:1.5rem;">
+          <div class="field">
+            <label>How did you find me?</label>
+            <select name="How They Found Me">
+              <option value="" disabled selected>Select an option</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>Pinterest</option>
+              <option>Word of Mouth</option>
+              <option>Google Search</option>
+              <option>Returning client</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="check-wrap" style="margin-top:2rem;">
+          <input type="checkbox" id="laterCheck" name="Answer Later" value="Yes" />
+          <p>
+            I would like to answer the following questions later
+            <small>We will receive your appointment request with your general information and start the process. The remaining questions will be sent to you via email to complete at your convenience.</small>
+          </p>
+        </label>
+      </div>
+
+      <!-- PLACEMENT -->
+      <div class="form-section" id="detailSections">
+        <div class="form-section-label">Placement</div>
+
+        <p style="font-size:0.78rem;color:var(--dim);line-height:1.8;margin-bottom:2rem;">
+          Share photos of your chosen tattoo placement, marked with a pen. Photos from multiple angles will help me determine the perfect design.
+        </p>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Placement area</label>
+            <input type="text" name="Placement Area" placeholder="e.g., forearm, back, chest" />
+          </div>
+          <div class="field">
+            <label>Approximate size</label>
+            <input type="text" name="Approximate Size" placeholder="e.g., 10cm × 15cm" />
+          </div>
+        </div>
+
+        <label class="check-small">
+          <input type="checkbox" name="Placement Undecided" value="Yes" />
+          I haven't decided yet
+        </label>
+
+        <div class="field">
+          <label>Placement photos</label>
+          <p style="font-size:0.68rem;color:var(--dim);margin-bottom:0.5rem;">Upload pen-marked photos from multiple angles</p>
+          <label class="upload-zone">
+            <input type="file" name="Placement Photos" accept="image/*" multiple />
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            <p>Click to upload or drag and drop</p>
+            <small>PNG, JPG, WEBP up to 20MB</small>
+          </label>
+        </div>
+      </div>
+
+      <!-- INSPIRATION -->
+      <div class="form-section">
+        <div class="form-section-label">Inspiration</div>
+
+        <div class="field" style="margin-bottom:2.5rem;">
+          <label>Inspire with your favorites</label>
+          <p style="font-size:0.72rem;color:var(--dim);margin-bottom:0.6rem;line-height:1.7;">
+            Identify your preferred works from my portfolio and highlight specific elements you want to include. Feel free to mention aspects you want to avoid.
+          </p>
+          <textarea name="Portfolio Inspiration" placeholder="Describe your favorite pieces from the portfolio and why you like them..."></textarea>
+        </div>
+
+        <div class="field" style="margin-bottom:2.5rem;">
+          <label>Expand the inspiration</label>
+          <p style="font-size:0.72rem;color:var(--dim);margin-bottom:0.6rem;line-height:1.7;">
+            Showcase your aesthetic vision by sharing works from other artists you admire — painters, sculptors, architects, musicians, or directors. This diverse perspective will create a design unique to you.
+          </p>
+          <textarea name="Other Inspiration" placeholder="Artists, works, or aesthetic styles you admire..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Reference images</label>
+          <p style="font-size:0.68rem;color:var(--dim);margin-bottom:0.5rem;">Upload images that inspire you (up to 20 files, max 20MB each)</p>
+          <label class="upload-zone">
+            <input type="file" name="Reference Images" accept="image/*" multiple />
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            <p>Click to upload or drag and drop</p>
+            <small>PNG, JPG, WEBP up to 20MB</small>
+          </label>
+        </div>
+      </div>
+
+      <!-- REVEAL THE STORY -->
+      <div class="form-section">
+        <div class="form-section-label">Reveal the Story</div>
+
+        <p style="font-size:0.78rem;color:var(--dim);line-height:1.8;margin-bottom:2rem;">
+          If there is a story behind your tattoo, please share it. Whether it is a narrative woven into the design or a purely aesthetic choice, every detail adds depth. The tattoo does not have to have a story — sometimes the story you tell can even help determine line lengths. Or we can proceed with the process purely aesthetically, through the forms you like.
+        </p>
+
+        <div class="field">
+          <textarea name="Story" style="min-height:160px;" placeholder="Share the story behind your tattoo or your aesthetic vision..."></textarea>
+        </div>
+      </div>
+
+      <!-- SCHEDULING -->
+      <div class="form-section">
+        <div class="form-section-label">Scheduling</div>
+
+        <div class="field-row full" style="margin-bottom:1.5rem;">
+          <div class="field">
+            <label>Preferred date range</label>
+            <input type="text" name="Preferred Dates" placeholder="e.g., June – July 2025" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Additional notes</label>
+          <textarea name="Additional Notes" placeholder="Any other information you would like to share..."></textarea>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="submit-wrap">
+        <button type="submit" class="submit-btn">Submit Request</button>
+        <p class="submit-note">
+          Your request will be reviewed within 3–5 business days. You will be contacted via email to discuss your design and confirm your appointment.
+        </p>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+  <div id="formSuccess" style="display:none; min-height:60vh; align-items:center; justify-content:center; text-align:center; padding: 4rem 2rem;">
+    <div>
+      <div style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:#999;margin-bottom:2rem;">Appointment Request</div>
+      <h2 style="font-family:'Vidaloka',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:400;line-height:0.9;color:#000;margin-bottom:2.5rem;">Received.</h2>
+      <p style="font-size:0.85rem;color:#999;line-height:1.95;max-width:480px;margin:0 auto 3rem;">Your appointment request has been received. I will be in touch within 3–5 business days to discuss your vision and confirm the details of your appointment.</p>
+      <a href="index.html" style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;border:1px solid rgba(0,0,0,0.3);color:#000;padding:0.8rem 2rem;text-decoration:none;">Back to Home</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Ali Deeran</div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/alideeran/" target="_blank">Instagram</a>
+      <a href="https://www.pinterest.com/alideeran/" target="_blank">Pinterest</a>
+      <a href="mailto:alideeran@gmail.com">Email</a>
+    </div>
+    <div class="footer-copy">© 2025 Ali Deeran</div>
+  </footer>
+
+  <script>
+    // AJAX Form Submit
+    document.getElementById('appointmentForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.submit-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      try {
+        const response = await fetch(this.action, {
+          method: 'POST',
+          body: new FormData(this),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          document.querySelector('.form-wrap').style.display = 'none';
+          const success = document.getElementById('formSuccess');
+          success.style.display = 'flex';
+        } else {
+          btn.textContent = 'Submit Request';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Submit Request';
+        btn.disabled = false;
+      }
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Toggle button groups
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        document.querySelectorAll(`.toggle-btn[data-group="${group}"]`).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (group === 'location') document.getElementById('tattooLocationInput').value = btn.textContent;
+        if (group === 'collector') document.getElementById('collectorInput').value = btn.textContent;
+      });
+    });
+
+    // "Answer later" dims sections below, keeps General Information active
+    document.getElementById('laterCheck').addEventListener('change', function () {
+      document.querySelectorAll('.form-section').forEach(s => {
+        if (s.contains(this)) return;
+        s.style.opacity = this.checked ? '0.3' : '1';
+        s.style.pointerEvents = this.checked ? 'none' : '';
+      });
+    });
+
+    // Upload zone drag feedback
+    document.querySelectorAll('.upload-zone').forEach(zone => {
+      zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.borderColor = '#000'; });
+      zone.addEventListener('dragleave', () => zone.style.borderColor = '');
+      zone.addEventListener('drop', e => { e.preventDefault(); zone.style.borderColor = ''; });
+    });
+  </script>
+</body>
+</html>

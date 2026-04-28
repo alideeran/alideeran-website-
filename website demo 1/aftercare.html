@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>After Care | Ali Deeran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vidaloka&family=Inter:wght@100;200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --dim: #999999;
+      --border: rgba(0,0,0,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 5rem;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--dim);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-book {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid rgba(0,0,0,0.3);
+      color: var(--black);
+      padding: 0.6rem 1.5rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .nav-book:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 94vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 0 5rem 1rem;
+      position: relative;
+      background-image: url('images/aftercare.png');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-center {
+      display: flex;
+      align-items: flex-end;
+      padding-top: 35rem;
+    }
+    .hero-title {
+      font-family: 'Vidaloka', serif;
+      font-size: clamp(3.5rem, 9vw, 11rem);
+      font-weight: 400;
+      line-height: 0.9;
+      color: #000;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding-top: 0rem;
+    }
+    .hero-scroll {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: var(--dim);
+      animation: breathe 2.5s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      padding: 8rem 5rem 10rem;
+    }
+    .aftercare-intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4rem;
+      margin-bottom: 5rem;
+    }
+    .aftercare-intro p {
+      font-size: 0.85rem;
+      color: var(--dim);
+      line-height: 1.95;
+      max-width: 620px;
+    }
+    .aftercare-products {
+      margin-bottom: 5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .aftercare-products-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 0.8rem;
+    }
+    .aftercare-products p {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .aftercare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+    }
+    .care-title {
+      font-family: 'Vidaloka', serif;
+      font-size: 1.8rem;
+      color: var(--black);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .care-col p {
+      font-size: 0.8rem;
+      color: var(--dim);
+      line-height: 1.95;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Vidaloka', serif;
+      font-size: 1.1rem;
+      color: var(--black);
+    }
+    .footer-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+    .footer-links a {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--black); }
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.8rem;
+    }
+    .footer-subscribe {
+      display: flex;
+      align-items: center;
+    }
+    .subscribe-input {
+      border: 1px solid rgba(0,0,0,0.2);
+      border-right: none;
+      padding: 0.55rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--black);
+      background: transparent;
+      outline: none;
+      width: 200px;
+      transition: border-color 0.25s;
+    }
+    .subscribe-input::placeholder { color: var(--dim); }
+    .subscribe-input:focus { border-color: rgba(0,0,0,0.5); }
+    .subscribe-btn {
+      padding: 0.55rem 1.2rem;
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid rgba(0,0,0,0.2);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+      white-space: nowrap;
+    }
+    .subscribe-btn:hover { background: #333; border-color: #333; }
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+    }
+
+    /* ── HAMBURGER ── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 101;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: #000;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-hamburger { display: flex; }
+      .nav-book { display: none; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(255,255,255,0.98);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        z-index: 100;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 0.85rem; letter-spacing: 0.25em; color: #000; }
+      .hero { padding: 0 1.5rem 2.5rem; min-height: 55vh; }
+      .content { padding: 4rem 1.5rem 6rem; }
+      .aftercare-intro { flex-direction: column; gap: 2rem; }
+      .aftercare-intro .hero-scroll { display: none; }
+      .aftercare-grid { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: 2rem; text-align: center; align-items: center; }
+      .footer-links { justify-content: center; }
+      .footer-right { align-items: center; }
+      .subscribe-input { width: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo"><img src="images/siyah logo isimli.png" alt="Ali Deeran" style="height:78px;width:auto;" />San Francisco, CA</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="aftercare.html">After Care</a></li>
+    </ul>
+    <a href="booking.html" class="nav-book">Booking an Appointment</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-center">
+      <h1 class="hero-title">After Care</h1>
+    </div>
+    <div class="hero-bottom"></div>
+    <div class="hero-scroll" style="position:absolute;bottom:0rem;right:5rem;">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="aftercare-intro">
+      <p>These types of minimal tattoos are a bit complicated than the other tattoos, so please be careful about the caring process. You are going to carry this tattoo for the rest of your life so it's essential for it to heal well. Please do not apply what you hear from your friends about tattoo-caring practices or the information you read on the internet. Each artist has their own care techniques.</p>
+    </div>
+
+    <div class="aftercare-products">
+      <div class="aftercare-products-label">Aftercare Products</div>
+      <p>Cold-Pressed Coconut Oil &nbsp;·&nbsp; Antibacterial Soap</p>
+    </div>
+
+    <div class="aftercare-grid">
+      <div class="care-col">
+        <div class="care-title">Care No 1</div>
+        <p>If you are using this tattoo care technique, this means your skin is not very sensitive and I have used a special transparent plastic tape to cover your tattoo. It needs to be kept closed for 3–4 days.</p>
+        <p>You don't need to do anything for these 3–4 days. You can continue your life as completely normal. You are free to take a shower — water will not damage the plastic. Just be careful while showering not to peel the tape, as plastic tape can be sensitive underwater.</p>
+        <p>You may see that the inside of the plastic tape is filled with black liquid within a few hours after your tattoo is done. This is a mixture of blood and dye and is not a matter of wonder. Please do not worry and don't try to drain it out. There is no problem with the plastic tape remaining for 3–4 days.</p>
+        <p>You should remove the plastic very slowly under lukewarm water. Don't worry, your tattoo may look faded and matt when you remove the plastic — this is a completely normal process.</p>
+        <p>From this day on, you should use cold-pressed coconut oil 4 times a day for 2 weeks. Coconut oil is the best care cream for tattoo aftercare. You don't need any specific brand or product — any completely organic cold-pressed coconut oil is ideal.</p>
+        <p>Please wash your tattoo with an anti-bacterial soap once a day in the first week. The reason why it is anti-bacterial is to remove the germs that may be in the water. This washing process will both disinfect the tattoo and help us with a smoother recovery. It is okay for your tattoo to come in contact with water at this stage, but whenever it comes in contact with water, please wash it with an anti-bacterial soap.</p>
+        <p>A few months later, please send me a photo of your tattoo if you wish so that I may see if it healed nicely. A few pictures taken under bright light and in front of a white background will be beautiful if possible. I want the tattoo to be perfectly healed — some minor touch-ups may be required if necessary. Usually tattoos require touch-ups, but these will only be tiny touches of 5 or 10 minutes.</p>
+      </div>
+
+      <div class="care-col">
+        <div class="care-title">Care No 2</div>
+        <p>If you are using this tattoo care technique, this means your skin is sensitive and I have used plastic wrap to cover your tattoo. We usually use this wrap for people whose skin is sensitive because the plastic used in other techniques can cause allergies to sensitive skin.</p>
+        <p>Plastic will remain closed on the first day only. You should replace the plastic before going to bed. When you first remove the plastic wrap, please wash the tattoo with lukewarm water and anti-bacterial soap, then dry it with a paper towel (only use a paper towel) and start the care by applying the organic cold-pressed coconut oil.</p>
+        <p>If you wish, you can wrap it up again on the first night only. The first night, sometimes the ink may bleed — this is totally normal.</p>
+        <p>From the first morning on, please remove the plastic wrap and wash it again. You should use coconut oil 4 times a day for 2 weeks. Coconut oil is the best care cream for tattoo aftercare. You don't need any specific brand or product — any completely organic cold-pressed coconut oil is ideal.</p>
+        <p>Please wash your tattoo with an anti-bacterial soap once a day in the first week. The reason why it is anti-bacterial is to remove the germs that may be in the water. This washing process will both disinfect the tattoo and help us with a smoother recovery. Whenever it comes in contact with water, please wash it with an anti-bacterial soap.</p>
+        <p>A few months later, please send me a photo of your tattoo if you wish so that I may see if it healed nicely. A few pictures taken under bright light and in front of a white background will be beautiful if possible. I want the tattoo to be perfectly healed — some minor touch-ups may be required if necessary. Usually tattoos require touch-ups, but these will only be tiny touches of 5 or 10 minutes.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Ali Deeran</div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/alideeran/" target="_blank">Instagram</a>
+      <a href="https://www.pinterest.com/alideeran/" target="_blank">Pinterest</a>
+      <a href="mailto:alideeran@gmail.com">Email</a>
+    </div>
+    <div class="footer-right">
+      <form class="footer-subscribe" onsubmit="return false;">
+        <input type="email" class="subscribe-input" placeholder="Your email address" />
+        <button type="submit" class="subscribe-btn">Subscribe</button>
+      </form>
+      <div class="footer-copy">© 2025 Ali Deeran</div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>

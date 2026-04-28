@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Deeran</title>
+  <link rel="icon" type="image/png" href="images/siyah logo isimli.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vidaloka&family=Inter:wght@100;200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #ffffff;
+      --white: #000000;
+      --dim: #999999;
+      --border: rgba(0,0,0,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.5rem 5rem;
+      transition: padding 0.4s ease, background 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      padding: 1.5rem 5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .nav-logo-img {
+      height: 78px;
+      width: auto;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--dim);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-book {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid rgba(0,0,0,0.3);
+      color: var(--white);
+      padding: 0.6rem 1.5rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .nav-book:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 0 5rem 4rem;
+      position: relative;
+      background-image: url('images/home pagebackground .jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .hero-center {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding-top: 10rem;
+      gap: 0.2rem;
+    }
+    .hero-quote-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+    }
+    .hero-quote {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1.2rem, 2.5vw, 2rem);
+      font-weight: 300;
+      color: var(--dim);
+      letter-spacing: 0.02em;
+      font-style: italic;
+    }
+    .hero-quote-author {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dim);
+      align-self: flex-end;
+    }
+    .hero-name {
+      font-family: 'Vidaloka', serif;
+      font-size: clamp(4rem, 11vw, 13rem);
+      font-weight: 400;
+      line-height: 0.9;
+      color: #000;
+      letter-spacing: -0.01em;
+      text-shadow: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+    .hero-meta {
+      display: flex;
+      gap: 0;
+    }
+    .hero-meta-item {
+      padding: 0 3rem;
+      border-left: 1px solid rgba(0,0,0,0.15);
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.3s;
+    }
+    .hero-meta-item:first-child {
+      padding-left: 0;
+      border-left: none;
+    }
+    .hero-meta-item:hover { opacity: 0.5; }
+    .hero-meta-item {}
+    .hero-meta-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 0.3rem;
+    }
+    .hero-meta-value {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+    }
+    .hero-meta-value { display: flex; align-items: center; gap: 0.5rem; }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-dot.open {
+      background: #000;
+      animation: pulse 2s infinite;
+    }
+    .status-dot.wait {
+      background: transparent;
+      border: 1px solid var(--dim);
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.7); }
+    }
+    .hero-scroll {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: var(--dim);
+      animation: breathe 2.5s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 28s linear infinite;
+      width: max-content;
+    }
+    .marquee-track span {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+    .marquee-track .sep { color: rgba(0,0,0,0.2); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 9rem 5rem; }
+
+    .label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 5rem;
+    }
+
+    /* ── WORK ── */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 580px 520px;
+      gap: 2px;
+    }
+    .work-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: #ebebeb;
+    }
+    .work-item:nth-child(1) { grid-column: 1 / 4;  grid-row: 1 / 3; }
+    .work-item:nth-child(2) { grid-column: 4 / 8;  grid-row: 1 / 2; }
+    .work-item:nth-child(3) { grid-column: 8 / 11; grid-row: 1 / 2; }
+    .work-item:nth-child(4) { grid-column: 11 / 13; grid-row: 1 / 2; }
+    .work-item:nth-child(5) { grid-column: 4 / 7;  grid-row: 2 / 3; }
+    .work-item:nth-child(6) { grid-column: 7 / 10; grid-row: 2 / 3; }
+    .work-item:nth-child(7) { grid-column: 10 / 13; grid-row: 2 / 3; }
+    .work-img {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .work-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: bottom;
+      display: block;
+    }
+    .work-item:hover .work-img { transform: scale(1.04); }
+
+    /* ── ABOUT ── */
+    .about {
+      border-top: 1px solid var(--border);
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10rem;
+      align-items: start;
+    }
+    .about-left {}
+    .about-portrait {
+      aspect-ratio: 3/4;
+      background: #f0f0f0;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-portrait-ph {
+      font-family: 'Vidaloka', serif;
+      font-size: 5rem;
+      color: rgba(0,0,0,0.06);
+      user-select: none;
+    }
+    .about-year {
+      margin-top: 2rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .about-heading {
+      font-family: 'Vidaloka', serif;
+      font-size: clamp(3.5rem, 9vw, 11rem);
+      font-weight: 400;
+      line-height: 0.9;
+      color: #000;
+      letter-spacing: -0.01em;
+      margin-bottom: 2.5rem;
+      text-shadow: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .about-stats {
+      display: flex;
+      gap: 4rem;
+      margin-top: 4rem;
+      padding-top: 4rem;
+      border-top: 1px solid var(--border);
+    }
+    .interviews {
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+    .interviews-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 2rem;
+    }
+    .interviews-cards {
+      display: flex;
+      gap: 2rem;
+    }
+    .interview-card {
+      text-decoration: none;
+      color: var(--white);
+      flex: 1;
+      max-width: 280px;
+      transition: opacity 0.3s;
+    }
+    .interview-card:hover { opacity: 0.7; }
+    .interview-card-img {
+      width: 100%;
+      aspect-ratio: 3/2;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+    }
+    .interview-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .interview-card-ph {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dim);
+      position: absolute;
+    }
+    .interview-card-name {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      border-top: 1px solid var(--border);
+    }
+    .services-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .service-row {
+      display: grid;
+      grid-template-columns: 60px 1fr 1fr auto;
+      align-items: center;
+      gap: 4rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: padding-left 0.4s ease;
+      cursor: default;
+    }
+    .service-row:hover { padding-left: 1rem; }
+    .service-n {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--dim);
+    }
+    .service-t {
+      font-family: 'Vidaloka', serif;
+      font-size: 1.6rem;
+      color: var(--white);
+    }
+    .service-d {
+      font-size: 0.78rem;
+      color: var(--dim);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+    .service-link {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.3s;
+      white-space: nowrap;
+    }
+    .service-row:hover .service-link { color: var(--white); }
+
+    /* ── BOOKING ── */
+    .booking {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding-top: 4rem;
+    }
+    .booking-title {
+      font-family: 'Vidaloka', serif;
+      font-size: clamp(3.5rem, 9vw, 11rem);
+      line-height: 0.88;
+      color: var(--white);
+      margin-bottom: 5rem;
+    }
+    .booking-cities {
+      display: flex;
+      justify-content: center;
+      gap: 6rem;
+      margin-bottom: 5rem;
+    }
+    .booking-city-link {
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.3s;
+    }
+    .booking-city-link:hover { opacity: 0.5; }
+    .city-name {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 0.5rem;
+    }
+    .city-status {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+    .city-status.wait { color: var(--dim); }
+    .booking-btn {
+      display: inline-block;
+      padding: 1.1rem 4rem;
+      border: 1px solid rgba(0,0,0,0.4);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .booking-btn:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Vidaloka', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+    .footer-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+    .footer-links a {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+    }
+
+    /* ── AFTERCARE ── */
+    .aftercare {
+      border-top: 1px solid var(--border);
+    }
+    .aftercare-intro {
+      max-width: 680px;
+      margin-bottom: 4rem;
+    }
+    .aftercare-intro p {
+      font-size: 0.85rem;
+      color: var(--dim);
+      line-height: 1.95;
+    }
+    .aftercare-products {
+      margin-bottom: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .aftercare-products-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 0.8rem;
+    }
+    .aftercare-products p {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .aftercare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+    }
+    .care-title {
+      font-family: 'Vidaloka', serif;
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .care-col p {
+      font-size: 0.8rem;
+      color: var(--dim);
+      line-height: 1.95;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── FOOTER SUBSCRIBE ── */
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.8rem;
+    }
+    .footer-subscribe {
+      display: flex;
+      align-items: center;
+    }
+    .subscribe-input {
+      border: 1px solid rgba(0,0,0,0.2);
+      border-right: none;
+      padding: 0.55rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--white);
+      background: transparent;
+      outline: none;
+      width: 200px;
+      transition: border-color 0.25s;
+    }
+    .subscribe-input::placeholder { color: var(--dim); }
+    .subscribe-input:focus { border-color: rgba(0,0,0,0.5); }
+    .subscribe-btn {
+      padding: 0.55rem 1.2rem;
+      background: var(--white);
+      color: var(--black);
+      border: 1px solid rgba(0,0,0,0.2);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+      white-space: nowrap;
+    }
+    .subscribe-btn:hover { background: #333; color: #fff; border-color: #333; }
+
+    /* ── HAMBURGER ── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 101;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: #000;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ── CURSOR ── */
+    .cursor {
+      position: fixed;
+      width: 5px; height: 5px;
+      background: #000;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 28px; height: 28px;
+      border: 1px solid rgba(0,0,0,0.25);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, opacity 0.3s;
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .reveal.visible { opacity: 1; }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.22s; }
+    .reveal-d3 { transition-delay: 0.36s; }
+    .reveal-d4 { transition-delay: 0.5s; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0,0,0,0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox-pair {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+      justify-content: center;
+      max-width: 96vw;
+      max-height: 90vh;
+    }
+    .lightbox-pair img {
+      max-width: 47vw;
+      max-height: 90vh;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      opacity: 0;
+    }
+    .lightbox-pair img.lb-hidden { display: none; }
+    @keyframes lbFromLeft {
+      from { opacity: 0; transform: translateX(-60px) scale(0.93); }
+      to   { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes lbFromRight {
+      from { opacity: 0; transform: translateX(60px) scale(0.93); }
+      to   { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .lightbox-pair img.anim-left  { animation: lbFromLeft  0.55s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .lightbox-pair img.anim-right { animation: lbFromRight 0.55s cubic-bezier(0.22,1,0.36,1) 0.06s forwards; }
+    .lightbox-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1.2rem;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+      z-index: 10001;
+    }
+    .lightbox-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+    .lightbox-prev { left: 2rem; }
+    .lightbox-next { right: 2rem; }
+    .lightbox-close {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+      z-index: 10001;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+    .lightbox-counter {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.4);
+      z-index: 10001;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav, nav.scrolled { padding: 1.2rem 1.5rem; }
+      .nav-hamburger { display: flex; }
+      .nav-book { display: none; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(255,255,255,0.98);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        z-index: 100;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 0.85rem; letter-spacing: 0.25em; color: #000; }
+
+      .hero { padding: 0 1.5rem 2.5rem; }
+      .hero-meta { flex-wrap: wrap; gap: 1.2rem; }
+      .hero-meta-item { padding: 0 1.2rem; }
+
+      section { padding: 4rem 1.5rem; }
+
+      .work-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 240px 240px 240px 240px 200px;
+      }
+      .work-item:nth-child(n) { grid-column: unset; grid-row: unset; }
+      .work-item:nth-child(1) { grid-column: 1/2; grid-row: 1/3; }
+      .work-item:nth-child(2) { grid-column: 2/3; grid-row: 1/2; }
+      .work-item:nth-child(3) { grid-column: 2/3; grid-row: 2/3; }
+      .work-item:nth-child(4) { grid-column: 1/2; grid-row: 3/4; }
+      .work-item:nth-child(5) { grid-column: 2/3; grid-row: 3/5; }
+      .work-item:nth-child(6) { grid-column: 1/2; grid-row: 4/5; }
+      .work-item:nth-child(7) { grid-column: 1/3; grid-row: 5/6; }
+
+      .about-inner { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+      .about-stats { gap: 2rem; }
+      .interviews-cards { flex-direction: row !important; }
+
+      .service-row { grid-template-columns: 40px 1fr; gap: 1rem; }
+      .service-d, .service-link { display: none; }
+
+      .booking-cities { flex-wrap: wrap; gap: 2rem; justify-content: center; }
+      .booking-title { margin-bottom: 3rem; }
+
+      footer { flex-direction: column; gap: 2rem; text-align: center; align-items: center; }
+      .footer-links { justify-content: center; }
+      .footer-right { align-items: center; }
+      .subscribe-input { width: 150px; }
+
+      .lightbox-pair { flex-direction: column; gap: 2px; }
+      .lightbox-pair img { max-width: 92vw; max-height: 40vh; }
+      .lightbox-prev { left: 0.8rem; }
+      .lightbox-next { right: 0.8rem; }
+      .lightbox-close { top: 1rem; right: 1rem; }
+
+      .cursor, .cursor-ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lbClose">&#215;</button>
+    <button class="lightbox-btn lightbox-prev" id="lbPrev">&#8592;</button>
+    <div class="lightbox-pair">
+      <img id="lbImg1" src="" alt="" />
+      <img id="lbImg2" src="" alt="" />
+    </div>
+    <button class="lightbox-btn lightbox-next" id="lbNext">&#8594;</button>
+    <div class="lightbox-counter" id="lbCounter"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo"><img src="images/siyah logo isimli.png" alt="Ali Deeran" class="nav-logo-img" />San Francisco, CA</a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="aftercare.html">After Care</a></li>
+    </ul>
+    <a href="booking.html" class="nav-book">Booking an Appointment</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-center">
+      <h1 class="hero-name reveal">Ali Deeran</h1>
+      <div class="hero-quote-group">
+        <p class="hero-quote reveal reveal-d1">"Everything starts from a dot"</p>
+        <span class="hero-quote-author reveal reveal-d2">— Wassily Kandinsky</span>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-meta reveal reveal-d1">
+        <a href="booking.html" class="hero-meta-item">
+          <div class="hero-meta-label">San Francisco</div>
+          <div class="hero-meta-value"><span class="status-dot open"></span>Open 2025</div>
+        </a>
+        <a href="booking.html" class="hero-meta-item">
+          <div class="hero-meta-label">Los Angeles</div>
+          <div class="hero-meta-value"><span class="status-dot wait"></span>Waitlist</div>
+        </a>
+        <a href="booking.html" class="hero-meta-item">
+          <div class="hero-meta-label">New York</div>
+          <div class="hero-meta-value"><span class="status-dot wait"></span>Waitlist</div>
+        </a>
+        <a href="booking.html" class="hero-meta-item">
+          <div class="hero-meta-label">Dallas</div>
+          <div class="hero-meta-value"><span class="status-dot wait"></span>Waitlist</div>
+        </a>
+        <a href="booking.html" class="hero-meta-item">
+          <div class="hero-meta-label">Seattle</div>
+          <div class="hero-meta-value"><span class="status-dot wait"></span>Waitlist</div>
+        </a>
+      </div>
+      <div class="hero-scroll reveal reveal-d2">
+        <div class="hero-scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Blackwork</span><span class="sep">/</span>
+      <span>Abstract Tattoo</span><span class="sep">/</span>
+      <span>San Francisco</span><span class="sep">/</span>
+      <span>Custom Design</span><span class="sep">/</span>
+      <span>Fine Line</span><span class="sep">/</span>
+      <span>Geometric</span><span class="sep">/</span>
+      <span>Blackwork</span><span class="sep">/</span>
+      <span>Abstract Tattoo</span><span class="sep">/</span>
+      <span>San Francisco</span><span class="sep">/</span>
+      <span>Custom Design</span><span class="sep">/</span>
+      <span>Fine Line</span><span class="sep">/</span>
+      <span>Geometric</span><span class="sep">/</span>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="work-grid">
+      <div class="work-item" data-lightbox="0">
+        <div class="work-img"><img src="images/foto1.JPG" alt="" /></div>
+      </div>
+      <div class="work-item" data-lightbox="1">
+        <div class="work-img"><img src="images/foto2.JPG" alt="" /></div>
+      </div>
+      <div class="work-item" data-lightbox="2">
+        <div class="work-img"><img src="images/foto3.JPG" alt="" /></div>
+      </div>
+      <div class="work-item" data-lightbox="3">
+        <div class="work-img"><img src="images/foto4.jpg" alt="" /></div>
+      </div>
+      <div class="work-item" data-lightbox="4">
+        <div class="work-img"><img src="images/foto5.JPG" alt="" /></div>
+      </div>
+      <div class="work-item" data-lightbox="5">
+        <div class="work-img"><img src="images/foto6.jpg" alt="" /></div>
+      </div>
+      <div class="work-item" data-lightbox="6">
+        <div class="work-img"><img src="images/foto7.JPG" alt="" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="label reveal">About</div>
+    <div class="about-inner" style="grid-template-columns: 1.4fr 0.6fr; gap: 7rem;">
+      <div>
+        <h2 class="about-heading reveal reveal-d1">Visual Artist</h2>
+        <p class="reveal reveal-d2" style="font-size:0.85rem;color:var(--dim);line-height:1.95;margin-bottom:1.5rem;">
+          Ali Deeran is a graduate of plastic arts and creates art in many branches of art (sculpture, ceramic, graphics, printing etc.). He has been interested in tattooing for as long as he has known himself and made his interest a lifelong career and passion since 2010. As a professional tattoo artist, he performs the safest techniques, uses the best materials, and presents the best service available in his local area. He follows the latest alternative tattoo trends. His tattoo style is composed of precise lines and detailed dotwork shadings. His main works are commonly composed of lining, and his art is inspired by nature, and abstract, focusing on gothic motifs, subjects, and forms.
+        </p>
+      </div>
+      <div class="interviews reveal reveal-d3" style="margin-top:0;padding-top:0;border-top:none;">
+        <div class="interviews-label">Interviews &amp; Insights</div>
+        <div class="interviews-cards" style="flex-direction:column;">
+          <a href="https://voyagela.com/interview/check-out-ali-deerans-story/" class="interview-card" target="_blank" rel="noopener noreferrer" style="max-width:95px;">
+            <div class="interview-card-img" style="background:#f0f0f0;">
+              <img src="images/voyagela.png" alt="Voyage LA" onerror="this.style.display='none'" />
+            </div>
+          </a>
+          <a href="https://boldjourney.com/meet-ali-deeran/" class="interview-card" target="_blank" rel="noopener noreferrer" style="max-width:95px;">
+            <div class="interview-card-img" style="background:#f0f0f0;">
+              <img src="images/boldjourney.png" alt="Bold Journey" onerror="this.style.display='none'" />
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- BOOKING -->
+  <section id="booking" class="booking">
+    <div class="booking-cities reveal reveal-d1">
+      <a href="booking.html" class="booking-city-link">
+        <div class="city-name">San Francisco</div>
+        <div class="city-status">Open 2025</div>
+      </a>
+      <a href="booking.html" class="booking-city-link">
+        <div class="city-name">Los Angeles</div>
+        <div class="city-status wait">Waitlist</div>
+      </a>
+      <a href="booking.html" class="booking-city-link">
+        <div class="city-name">New York</div>
+        <div class="city-status wait">Waitlist</div>
+      </a>
+      <a href="booking.html" class="booking-city-link">
+        <div class="city-name">Dallas</div>
+        <div class="city-status wait">Waitlist</div>
+      </a>
+      <a href="booking.html" class="booking-city-link">
+        <div class="city-name">Seattle</div>
+        <div class="city-status wait">Waitlist</div>
+      </a>
+    </div>
+    <a href="booking.html" class="booking-btn reveal reveal-d2">Booking an Appointment</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-logo">Ali Deeran</div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/alideeran/" target="_blank">Instagram</a>
+      <a href="https://www.pinterest.com/alideeran/" target="_blank">Pinterest</a>
+      <a href="mailto:alideeran@gmail.com">Email</a>
+    </div>
+    <div class="footer-right">
+      <form class="footer-subscribe" onsubmit="return false;">
+        <input type="email" class="subscribe-input" placeholder="Your email address" />
+        <button type="submit" class="subscribe-btn">Subscribe</button>
+      </form>
+      <div class="footer-copy">© 2025 Ali Deeran</div>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor
+    const cur = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cur.style.left = mx + 'px';
+      cur.style.top = my + 'px';
+    });
+    (function tick() {
+      rx += (mx - rx) * 0.1;
+      ry += (my - ry) * 0.1;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(tick);
+    })();
+
+    // Nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Lightbox (pairs of 2)
+    const images = Array.from(document.querySelectorAll('.work-item[data-lightbox] img')).map(img => img.src);
+    let lbIndex = 0;
+    const lb = document.getElementById('lightbox');
+    const lbImg1 = document.getElementById('lbImg1');
+    const lbImg2 = document.getElementById('lbImg2');
+    const lbCounter = document.getElementById('lbCounter');
+
+    function lbAnimate() {
+      [lbImg1, lbImg2].forEach(img => {
+        img.classList.remove('anim-left', 'anim-right');
+        void img.offsetWidth;
+      });
+      lbImg1.classList.add('anim-left');
+      lbImg2.classList.add('anim-right');
+    }
+    function lbRender() {
+      lbImg1.src = images[lbIndex] || '';
+      if (images[lbIndex + 1]) {
+        lbImg2.src = images[lbIndex + 1];
+        lbImg2.classList.remove('lb-hidden');
+      } else {
+        lbImg2.src = '';
+        lbImg2.classList.add('lb-hidden');
+      }
+      const end = Math.min(lbIndex + 2, images.length);
+      lbCounter.textContent = (lbIndex + 1) + (end > lbIndex + 1 ? '–' + end : '') + ' / ' + images.length;
+      lbAnimate();
+    }
+    function lbOpen(i) {
+      lbIndex = Math.floor(i / 2) * 2;
+      lbRender();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function lbClose() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function lbGo(dir) {
+      lbIndex = Math.max(0, Math.min(lbIndex + dir * 2, images.length - 1));
+      lbIndex = Math.floor(lbIndex / 2) * 2;
+      lbRender();
+    }
+
+    document.querySelectorAll('.work-item[data-lightbox]').forEach(item => {
+      item.addEventListener('click', () => lbOpen(+item.dataset.lightbox));
+    });
+    document.getElementById('lbClose').addEventListener('click', lbClose);
+    document.getElementById('lbPrev').addEventListener('click', () => lbGo(-1));
+    document.getElementById('lbNext').addEventListener('click', () => lbGo(1));
+    lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') lbClose();
+      if (e.key === 'ArrowLeft') lbGo(-1);
+      if (e.key === 'ArrowRight') lbGo(1);
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Lightbox touch swipe
+    let touchStartX = 0;
+    lb.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) lbGo(diff > 0 ? 1 : -1);
+    });
+
+    // Trigger hero immediately
+    setTimeout(() => {
+      document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+    }, 80);
+  </script>
+</body>
+</html>
